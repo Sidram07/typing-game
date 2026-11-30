@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Type Fast – Sidramappa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#0a0a0a;--mut:#8c8c8c;--card:#f1f1f1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--fg:#fff;--mut:#7d7d7d;--card:#181818;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--fg:#fff;--mut:#7d7d7d;--card:#181818;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Bricolage Grotesque",system-ui,"Arial Black",sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:3px solid var(--fg)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{font-weight:800;font-size:1.5rem;letter-spacing:-.04em;text-transform:uppercase;color:var(--fg);text-decoration:none;transition:transform .25s}
+.brand:hover{transform:rotate(-4deg) scale(1.08)}
+.btn{font:inherit;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;cursor:pointer;color:var(--fg);background:var(--bg);border:3px solid var(--fg);border-radius:999px;padding:.7em 1.3em;box-shadow:5px 5px 0 var(--fg);transition:transform .15s,box-shadow .15s,background .15s,color .15s;text-decoration:none;display:inline-block}
+.btn:hover{transform:translate(-3px,-3px) rotate(-1.5deg);box-shadow:8px 8px 0 var(--fg)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--fg)}
+.btn.solid,.btn.on{background:var(--fg);color:var(--bg)}
+.btn.solid:hover{background:var(--bg);color:var(--fg)}
+.btn.sm{padding:.45em 1em;box-shadow:3px 3px 0 var(--fg);font-size:.95rem}
+#theme{width:48px;height:48px;padding:0;font-size:1.3rem;box-shadow:3px 3px 0 var(--fg)}
+#theme:hover{transform:rotate(25deg) scale(1.1)}
+h1{font-size:clamp(3.4rem,17vw,9.5rem);line-height:.88;letter-spacing:-.05em;text-transform:uppercase;margin:0;font-weight:800}
+h1 .l{display:block}
+h1 .l:nth-child(2){-webkit-text-stroke:3px var(--fg);color:transparent}
+h1 .c{display:inline-block;transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
+h1 .c:hover{transform:translateY(-.12em) rotate(-8deg) scale(1.1)}
+h2{font-size:clamp(2.4rem,11vw,5rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:0 0 .4em;font-weight:800}
+.hero{padding:clamp(40px,9vw,90px) 0 40px}
+.sub{font-size:clamp(1.1rem,4.4vw,1.5rem);font-weight:600;max-width:30ch;margin:1em 0 1.4em}
+.tick{border-block:3px solid var(--fg);background:var(--fg);color:var(--bg);overflow:hidden;white-space:nowrap;transform:rotate(-1.5deg);margin:10px -10px}
+.tick div{display:inline-block;padding:.5em 0;font-weight:800;font-size:1.4rem;text-transform:uppercase;animation:mq 22s linear infinite}
+.tick:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:clamp(50px,10vw,90px) 0}
+.card{border:3px solid var(--fg);border-radius:28px;background:var(--card);box-shadow:8px 8px 0 var(--fg);padding:clamp(16px,4vw,32px);position:relative}
+.seg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.st{border:3px solid var(--fg);border-radius:18px;padding:8px 6px;text-align:center;background:var(--bg);transition:transform .2s}
+.st:hover{transform:translateY(-4px) rotate(-2deg)}
+.st b{display:block;font-size:clamp(1.5rem,7vw,2.6rem);line-height:1;letter-spacing:-.04em}
+.st span{font-size:.7rem;font-weight:800;text-transform:uppercase;color:var(--mut)}
+.bar{height:12px;border:3px solid var(--fg);border-radius:99px;margin-bottom:18px;overflow:hidden;background:var(--bg)}
+.bar i{display:block;height:100%;width:100%;background:var(--fg);transform-origin:left;transition:transform .12s linear}
+.field{position:relative;border:3px solid var(--fg);border-radius:20px;background:var(--bg)}
+.words{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:clamp(1.15rem,5vw,1.7rem);line-height:1.9;height:calc(1.9em*3 + 24px);padding:12px 16px;overflow:hidden;white-space:pre-wrap;scroll-behavior:smooth;position:relative;color:var(--mut)}
+.words span{border-radius:4px}
+.words .ok{color:var(--fg)}
+.words .bad{background:var(--fg);color:var(--bg)}
+.words .cur{box-shadow:-3px 0 0 var(--fg);animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{box-shadow:-3px 0 0 transparent}}
+.field textarea{position:absolute;inset:0;width:100%;height:100%;opacity:0;resize:none;border:0;font-size:16px;z-index:2;cursor:text}
+.hint{font-weight:600;color:var(--mut);margin:14px 0 0;text-align:center}
+.res{position:absolute;inset:0;background:var(--bg);border-radius:25px;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:6px;animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+.res[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:scale(.85) rotate(-3deg)}}
+.res .big{font-size:clamp(5rem,28vw,9rem);line-height:.85;font-weight:800;letter-spacing:-.06em}
+.res .unit{font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.rank{font-size:1.6rem;font-weight:800;text-transform:uppercase}
+.badge{background:var(--fg);color:var(--bg);padding:.2em .8em;border-radius:99px;font-weight:800;text-transform:uppercase;animation:wob 1s ease-in-out infinite}
+.badge[hidden]{display:none}
+@keyframes wob{50%{transform:rotate(4deg) scale(1.08)}}
+.acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.about{display:grid;gap:36px;align-items:center}
+@media(min-width:700px){.about{grid-template-columns:auto 1fr}}
+.photo{width:clamp(190px,62vw,270px);aspect-ratio:1;border:4px solid var(--fg);border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:6rem;font-weight:800;overflow:hidden;cursor:pointer;padding:0;position:relative;box-shadow:8px 8px 0 var(--fg);outline:3px solid var(--bg);outline-offset:-10px;transform:rotate(-4deg);transition:transform .3s cubic-bezier(.3,1.6,.5,1),border-radius .6s;justify-self:center}
+.photo:hover{transform:rotate(4deg) scale(1.05);border-radius:50%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo img[hidden]{display:none}
+.photo small{position:absolute;bottom:14px;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.about p{font-size:clamp(1.15rem,4.6vw,1.5rem);font-weight:600;line-height:1.35;margin:0}
+footer{border-top:3px solid var(--fg);padding:26px 0 40px;font-weight:800;text-transform:uppercase;text-align:center}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap"><a class="brand" href="#top" data-t="name"></a><button class="btn" id="theme" aria-label="Switch light or dark mode">☾</button></div></header>
+
+<main>
+<div class="wrap hero">
+  <h1 id="title"></h1>
+  <p class="sub rv" data-t="sub"></p>
+  <a class="btn solid rv" href="#play" data-t="cta"></a>
+</div>
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<section id="play"><div class="wrap">
+  <h2 class="rv" data-t="gameTitle"></h2>
+  <div class="card rv">
+    <div class="seg" id="seg"></div>
+    <div class="stats">
+      <div class="st"><b id="sT">0</b><span data-t="lTime"></span></div>
+      <div class="st"><b id="sW">0</b><span data-t="lWpm"></span></div>
+      <div class="st"><b id="sA">100</b><span data-t="lAcc"></span></div>
+      <div class="st"><b id="sB">0</b><span data-t="lBest"></span></div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="field">
+      <div class="words" id="words"></div>
+      <textarea id="inp" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Type here"></textarea>
+    </div>
+    <p class="hint" data-t="hint"></p>
+    <div class="acts"><button class="btn sm" id="restart" data-t="restart"></button></div>
+    <div class="res" id="res" hidden>
+      <span class="badge" id="badge" data-t="newBest" hidden></span>
+      <div class="big" id="rW">0</div>
+      <div class="unit" data-t="lWpm"></div>
+      <div class="rank" id="rRank"></div>
+      <div id="rSub" style="font-weight:600"></div>
+      <div class="acts">
+        <button class="btn solid" id="share" data-t="share"></button>
+        <button class="btn" id="again" data-t="again"></button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2 class="rv" data-t="aboutTitle"></h2>
+  <div class="about rv">
+    <button class="photo" id="photo" aria-label="Add or change photo"><span id="ini"></span><img id="img" alt="" hidden><small data-t="photoHint"></small></button>
+    <p data-t="aboutText"></p>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+</div></section>
+</main>
+<footer><div class="wrap" data-t="footer"></div></footer>
+
+<script>
+/* ===== EDIT YOUR TEXT HERE ===== */
+const CONFIG={
+  name:"Sidramappa Honnungare",
+  heroLines:["Type fast.","Have fun."],
+  sub:"Beat the clock, chase your high score and challenge your friends.",
+  cta:"Play now",
+  ticker:["Type fast","Beat the clock","New high score","Show off your WPM"],
+  gameTitle:"Beat the clock",
+  durations:[15,30,60],
+  secLabel:"s",
+  lTime:"Time", lWpm:"WPM", lAcc:"Acc %", lBest:"Best",
+  hint:"Tap the box and start typing. The clock starts with your first key.",
+  restart:"Restart", again:"Play again", share:"Share result",
+  newBest:"New high score!", copied:"Copied!",
+  ranks:[[20,"Warming up"],[40,"Getting quick"],[60,"Fast fingers"],[80,"Keyboard ninja"],[999,"Lightning"]],
+  resultSub:"{acc}% accuracy in {sec}s",
+  shareText:"I just typed {wpm} WPM at {acc}% accuracy in {sec}s on Sidramappa’s typing game. Can you beat me?",
+  aboutTitle:"About me",
+  aboutText:"Hi, I’m Sidramappa, a computer science student who loves Python and AI. I’m aiming to become an AI engineer, and I build small projects like this one to learn by doing.",
+  photo:"",              /* paste an image link or data: URL here, or just tap the photo to add one */
+  photoHint:"Tap to add photo",
+  footer:"Made with ♥ by Sidramappa",
+  words:"the quick brown fox jumps over lazy dogs while keyboards clatter and bright ideas race across screens every fast finger builds rhythm practice makes perfect code small steps lead to big wins focus breathe type smile again learn play grow python data model train build ship laugh dream create simple bold fun game score speed clock music coffee window river planet orange silver thunder garden pocket marble rocket".split(" ")
+};
+/* ================================= */
+const $=s=>document.querySelector(s),root=document.documentElement;
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=CONFIG[e.dataset.t]);
+document.title="Type Fast – "+CONFIG.name;
+$("#title").innerHTML=CONFIG.heroLines.map(t=>'<span class="l">'+[...t].map(c=>c===" "?" ":'<span class="c">'+c+"</span>").join("")+"</span>").join("");
+const tk=CONFIG.ticker.join(" ✦ ")+" ✦ ";$("#tick").textContent=tk.repeat(4)+tk.repeat(4);
+$("#ini").textContent=CONFIG.name[0];
+
+/* theme */
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function setTheme(t){root.dataset.theme=t;$("#theme").textContent=t==="dark"?"☀":"☾";store.set("tg-theme",t)}
+setTheme(store.get("tg-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+$("#theme").onclick=()=>setTheme(root.dataset.theme==="dark"?"light":"dark");
+
+/* photo */
+function showPhoto(src){if(!src)return;const i=$("#img");i.src=src;i.hidden=false;$("#ini").hidden=true;document.querySelector(".photo small").hidden=true}
+showPhoto(store.get("tg-photo")||CONFIG.photo);
+$("#photo").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=480,k=Math.min(1,s/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.85);showPhoto(u);store.set("tg-photo",u)};im.src=r.result};r.readAsDataURL(f)};
+
+/* game */
+let dur=CONFIG.durations[1]||CONFIG.durations[0],target="",prev=0,total=0,hit=0,cc=0,t0=0,timer=0,running=false,done=false,bests={};
+try{bests=JSON.parse(store.get("tg-best")||"{}")}catch(e){}
+const words=$("#words"),inp=$("#inp");
+function seg(){$("#seg").innerHTML="";CONFIG.durations.forEach(d=>{const b=document.createElement("button");b.className="btn sm"+(d===dur?" on":"");b.textContent=d+CONFIG.secLabel;b.onclick=()=>{dur=d;seg();reset()};$("#seg").appendChild(b)})}
+function build(){let a=[];while(a.length<150){a=a.concat(CONFIG.words.slice().sort(()=>Math.random()-.5))}target=a.slice(0,150).join(" ");words.innerHTML=[...target].map(c=>"<span>"+c+"</span>").join("");words.scrollTop=0;paint(0)}
+function paint(n){const s=words.children;cc=0;for(let i=0;i<s.length;i++){let c="";if(i<n){if(inp.value[i]===target[i]){c="ok";cc++}else c="bad"}else if(i===n)c="cur";s[i].className=c}
+ const cur=s[n];if(cur){const lh=parseFloat(getComputedStyle(words).lineHeight);words.scrollTop=Math.max(0,cur.offsetTop-lh-12)}}
+function stats(left){$("#sT").textContent=Math.ceil(left);const el=Math.max((dur-left)/60,1/600);$("#sW").textContent=running||done?Math.round(cc/5/el):0;$("#sA").textContent=total?Math.round(hit/total*100):100;$("#bar").style.transform="scaleX("+left/dur+")"}
+function reset(){clearInterval(timer);running=done=false;prev=total=hit=cc=0;inp.value="";inp.disabled=false;$("#res").hidden=true;build();stats(dur);$("#sB").textContent=bests[dur]||0}
+function tick(){const left=Math.max(0,dur-(Date.now()-t0)/1000);stats(left);if(left<=0)finish()}
+inp.addEventListener("input",()=>{if(done)return;const v=inp.value;if(!running){running=true;t0=Date.now();timer=setInterval(tick,100)}
+ for(let i=prev;i<v.length;i++){total++;if(v[i]===target[i])hit++}prev=v.length;paint(v.length);stats(Math.max(0,dur-(Date.now()-t0)/1000));if(v.length>=target.length)finish()});
+inp.addEventListener("paste",e=>e.preventDefault());
+let last={};
+function finish(){if(done)return;done=true;running=false;clearInterval(timer);inp.blur();inp.disabled=true;
+ const wpm=Math.round(cc/5/(dur/60)),acc=total?Math.round(hit/total*100):100;last={wpm,acc,sec:dur};
+ const nb=wpm>(bests[dur]||0)&&wpm>0;if(nb){bests[dur]=wpm;store.set("tg-best",JSON.stringify(bests))}
+ $("#sB").textContent=bests[dur]||0;$("#badge").hidden=!nb;$("#rW").textContent=wpm;
+ $("#rRank").textContent=(CONFIG.ranks.find(r=>wpm<r[0])||CONFIG.ranks.slice(-1)[0])[1];
+ $("#rSub").textContent=CONFIG.resultSub.replace("{acc}",acc).replace("{sec}",dur);$("#res").hidden=false}
+const fmt=s=>s.replace("{wpm}",last.wpm).replace("{acc}",last.acc).replace("{sec}",last.sec);
+$("#share").onclick=async()=>{const text=fmt(CONFIG.shareText),b=$("#share");
+ try{if(navigator.share){await navigator.share({title:document.title,text});return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(text);b.textContent=CONFIG.copied}catch(e){b.textContent=text}
+ setTimeout(()=>b.textContent=CONFIG.share,2200)};
+$("#again").onclick=$("#restart").onclick=()=>{reset();inp.focus()};
+seg();reset();
+
+/* scroll reveal */
+const io="IntersectionObserver"in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15}):null;
+document.querySelectorAll(".rv").forEach(e=>io?io.observe(e):e.classList.add("in"));
+</script>
+</body>
+</html>
